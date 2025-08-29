@@ -1,0 +1,497 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>AI Story & Image Generator</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            color: #333;
+        }
+        .header {
+            text-align: center;
+            background: rgba(255, 255, 255, 0.95);
+            padding: 30px;
+            border-radius: 15px;
+            margin-bottom: 25px;
+            box-shadow: 0 8px 32px rgba(0,0,0,0.1);
+            backdrop-filter: blur(10px);
+        }
+        .header h1 {
+            background: linear-gradient(45deg, #667eea, #764ba2);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin: 0 0 10px 0;
+            font-size: 2.5em;
+        }
+        .input-section {
+            background: rgba(255, 255, 255, 0.95);
+            padding: 25px;
+            border-radius: 15px;
+            margin-bottom: 25px;
+            box-shadow: 0 8px 32px rgba(0,0,0,0.1);
+            backdrop-filter: blur(10px);
+        }
+        .input-section input {
+            width: 70%;
+            padding: 15px;
+            border: 2px solid #e0e6ed;
+            border-radius: 10px;
+            font-size: 16px;
+            transition: all 0.3s ease;
+            background: rgba(255, 255, 255, 0.9);
+        }
+        .input-section input:focus {
+            outline: none;
+            border-color: #667eea;
+            box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+        }
+        .input-section button {
+            padding: 15px 25px;
+            background: linear-gradient(45deg, #667eea, #764ba2);
+            color: white;
+            border: none;
+            border-radius: 10px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            margin-left: 15px;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(102, 126, 234, 0.3);
+        }
+        .input-section button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(102, 126, 234, 0.4);
+        }
+        .results {
+            display: grid;
+            grid-template-columns: 1fr 1fr 1fr;
+            gap: 25px;
+            margin-bottom: 25px;
+        }
+        .image-section {
+            background: rgba(255, 255, 255, 0.95);
+            padding: 25px;
+            border-radius: 15px;
+            box-shadow: 0 8px 32px rgba(0,0,0,0.1);
+            backdrop-filter: blur(10px);
+            text-align: center;
+            transition: transform 0.3s ease;
+        }
+        .image-section:hover {
+            transform: translateY(-5px);
+        }
+        .image-section h3 {
+            color: #667eea;
+            margin-bottom: 15px;
+            font-size: 1.3em;
+        }
+        .image-section img {
+            max-width: 100%;
+            height: auto;
+            border-radius: 12px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.15);
+            border: 2px solid rgba(102, 126, 234, 0.2);
+            transition: all 0.3s ease;
+        }
+        .image-section img:hover {
+            transform: scale(1.02);
+            box-shadow: 0 6px 25px rgba(0,0,0,0.2);
+        }
+        .merged-section {
+            grid-column: 1 / -1;
+            background: rgba(255, 255, 255, 0.95);
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 8px 32px rgba(0,0,0,0.1);
+            backdrop-filter: blur(10px);
+            text-align: center;
+            margin-bottom: 25px;
+        }
+        .merged-section h2 {
+            color: #667eea;
+            margin-bottom: 20px;
+        }
+        .merged-section img {
+            max-width: 85%;
+            height: auto;
+            border-radius: 15px;
+            box-shadow: 0 8px 40px rgba(0,0,0,0.2);
+            border: 3px solid #667eea;
+        }
+        .tabs-container {
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 15px;
+            box-shadow: 0 8px 32px rgba(0,0,0,0.1);
+            backdrop-filter: blur(10px);
+            overflow: hidden;
+        }
+        .tabs {
+            display: flex;
+            background: rgba(102, 126, 234, 0.1);
+        }
+        .tab {
+            flex: 1;
+            padding: 20px;
+            text-align: center;
+            cursor: pointer;
+            border: none;
+            background: transparent;
+            font-size: 16px;
+            font-weight: 600;
+            color: #667eea;
+            transition: all 0.3s ease;
+            border-bottom: 3px solid transparent;
+        }
+        .tab:hover {
+            background: rgba(102, 126, 234, 0.1);
+            color: #5a67d8;
+        }
+        .tab.active {
+            background: linear-gradient(45deg, #667eea, #764ba2);
+            color: white;
+            border-bottom: 3px solid #5a67d8;
+        }
+        .tab-content {
+            display: none;
+            padding: 30px;
+            animation: fadeIn 0.5s ease;
+        }
+        .tab-content.active {
+            display: block;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .character-details {
+            background: linear-gradient(135deg, rgba(102, 126, 234, 0.1), rgba(118, 75, 162, 0.1));
+            padding: 25px;
+            border-radius: 12px;
+            margin-bottom: 20px;
+            border-left: 4px solid #667eea;
+        }
+        .character-details h4 {
+            margin: 0 0 15px 0;
+            color: #667eea;
+            font-size: 1.4em;
+        }
+        .character-field {
+            margin-bottom: 12px;
+            font-size: 15px;
+            line-height: 1.6;
+        }
+        .character-field strong {
+            color: #5a67d8;
+            display: inline-block;
+            width: 120px;
+        }
+        /* IMPROVED STORY FORMATTING */
+        .story-content {
+            background: linear-gradient(135deg, rgba(248, 249, 250, 0.9), rgba(255, 255, 255, 0.95));
+            padding: 30px;
+            border-radius: 12px;
+            font-family: 'Georgia', 'Times New Roman', serif;
+            font-size: 16px;
+            line-height: 1.8;
+            max-height: 600px;
+            overflow-y: auto;
+            text-align: left;
+            color: #2d3748;
+            border-left: 4px solid #667eea;
+            box-shadow: inset 0 2px 10px rgba(0,0,0,0.05);
+        }
+        
+        /* Format paragraphs in story */
+        .story-content p {
+            margin-bottom: 20px;
+            text-indent: 30px;
+            text-align: justify;
+        }
+        
+        .story-content p:first-child {
+            text-indent: 0;
+            font-weight: 500;
+        }
+        
+        /* Format dialogue */
+        .story-content .dialogue {
+            font-style: italic;
+            color: #4a5568;
+            margin: 15px 0;
+            padding-left: 20px;
+            border-left: 2px solid #e2e8f0;
+        }
+        
+        /* Custom scrollbar for story content */
+        .story-content::-webkit-scrollbar {
+            width: 8px;
+        }
+        
+        .story-content::-webkit-scrollbar-track {
+            background: rgba(102, 126, 234, 0.1);
+            border-radius: 4px;
+        }
+        
+        .story-content::-webkit-scrollbar-thumb {
+            background: linear-gradient(45deg, #667eea, #764ba2);
+            border-radius: 4px;
+        }
+        
+        .loading {
+            text-align: center;
+            padding: 25px;
+            color: white;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 12px;
+            margin-bottom: 25px;
+            backdrop-filter: blur(10px);
+        }
+        .loading h3 {
+            margin: 0;
+            font-size: 1.3em;
+        }
+        .prompt-info {
+            background: rgba(102, 126, 234, 0.1);
+            padding: 12px;
+            border-radius: 8px;
+            margin-bottom: 15px;
+            font-style: italic;
+            font-size: 13px;
+            color: #667eea;
+            border: 1px solid rgba(102, 126, 234, 0.2);
+        }
+        .error-message {
+            background: rgba(255, 107, 107, 0.1);
+            color: #e53e3e;
+            padding: 15px;
+            border-radius: 8px;
+            margin-bottom: 15px;
+            border-left: 4px solid #e53e3e;
+        }
+        .placeholder-image {
+            background: rgba(102, 126, 234, 0.05);
+            border: 2px dashed rgba(102, 126, 234, 0.3);
+            padding: 50px 20px;
+            text-align: center;
+            color: #667eea;
+            border-radius: 12px;
+            font-style: italic;
+        }
+        .download-section {
+            background: linear-gradient(135deg, rgba(72, 187, 120, 0.1), rgba(56, 178, 172, 0.1));
+            padding: 20px;
+            border-radius: 12px;
+            text-align: center;
+            margin-top: 20px;
+            border: 1px solid rgba(72, 187, 120, 0.2);
+        }
+        .download-section a {
+            display: inline-block;
+            padding: 12px 25px;
+            background: linear-gradient(45deg, #48bb78, #38b2ac);
+            color: white;
+            text-decoration: none;
+            border-radius: 8px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(72, 187, 120, 0.3);
+        }
+        .download-section a:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(72, 187, 120, 0.4);
+        }
+        
+        /* Responsive design */
+        @media (max-width: 768px) {
+            .results {
+                grid-template-columns: 1fr;
+                gap: 15px;
+            }
+            .input-section input {
+                width: 60%;
+                margin-bottom: 15px;
+            }
+            .input-section button {
+                margin-left: 0;
+                width: 35%;
+            }
+            .tabs {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <h1>AI Story & Image Generator</h1>
+        <p>Generate immersive characters, stories, and matching visual scenes</p>
+    </div>
+
+    <div class="input-section">
+        <form method="post">
+            {% csrf_token %}
+            <input type="text" name="prompt" placeholder="Describe your story idea..." value="{{ prompt }}" required>
+            <button type="submit">Create Story & Visuals</button>
+        </form>
+    </div>
+
+    {% if prompt %}
+        <div class="loading">
+            <h3>Generated content for: "{{ prompt }}"</h3>
+        </div>
+    {% endif %}
+
+    {% if character_image or story_image %}
+        <div class="results">
+            <!-- Character Image Section -->
+            <div class="image-section">
+                <h3>Character Portrait</h3>
+                {% if character_info %}
+                    <div class="prompt-info">{{ character_info }}</div>
+                {% endif %}
+                
+                {% if character_image %}
+                    <img src="/media/{{ character_image }}" alt="Character Image" onerror="this.parentNode.innerHTML='<div class=\'placeholder-image\'>Character image failed to load</div>'">
+                {% else %}
+                    <div class="placeholder-image">
+                        Character portrait is being generated...
+                    </div>
+                {% endif %}
+            </div>
+
+            <!-- Background Scene Section -->
+            <div class="image-section">
+                <h3>Story Environment</h3>
+                {% if story_scene %}
+                    <div class="prompt-info">{{ story_scene }}</div>
+                {% endif %}
+                
+                {% if story_image %}
+                    <img src="/media/{{ story_image }}" alt="Background Scene" onerror="this.parentNode.innerHTML='<div class=\'placeholder-image\'>Background scene failed to load</div>'">
+                {% else %}
+                    <div class="placeholder-image">
+                        Story environment is being generated...
+                    </div>
+                {% endif %}
+            </div>
+
+            <!-- Merged Image Section -->
+            <div class="image-section">
+                <h3>Final Composition</h3>
+                {% if merged_image %}
+                    <img src="/media/{{ merged_image }}" alt="Character in Scene" onerror="this.parentNode.innerHTML='<div class=\'placeholder-image\'>Final composition failed to load</div>'">
+                {% else %}
+                    <div class="placeholder-image">
+                        Combining character with environment...
+                    </div>
+                {% endif %}
+            </div>
+        </div>
+
+        <!-- Large Merged Image Display -->
+        {% if merged_image %}
+        <div class="merged-section">
+            <h2>Complete Visual Story</h2>
+            <img src="/media/{{ merged_image }}" alt="Character in Scene - Complete Composition">
+        </div>
+        {% endif %}
+    {% endif %}
+
+    {% if story_data %}
+        <div class="tabs-container">
+            <div class="tabs">
+                <button class="tab active" onclick="openTab(event, 'character-tab')">
+                    Character Profile
+                </button>
+                <button class="tab" onclick="openTab(event, 'story-tab')">
+                    Generated Story
+                </button>
+            </div>
+            
+            <div id="character-tab" class="tab-content active">
+                <h3>Character Information</h3>
+                {% if character_data %}
+                    <div class="character-details">
+                        <h4>{{ character_data.name }}</h4>
+                        <div class="character-field"><strong>Age:</strong> {{ character_data.age }}</div>
+                        <div class="character-field"><strong>Occupation:</strong> {{ character_data.occupation }}</div>
+                        <div class="character-field"><strong>Appearance:</strong> {{ character_data.physical_appearance }}</div>
+                        <div class="character-field"><strong>Personality:</strong> {{ character_data.personality }}</div>
+                        <div class="character-field"><strong>Background:</strong> {{ character_data.background }}</div>
+                        <div class="character-field"><strong>Skills:</strong> {{ character_data.skills }}</div>
+                        <div class="character-field"><strong>Motivation:</strong> {{ character_data.motivation }}</div>
+                    </div>
+                {% else %}
+                    <div class="placeholder-image">
+                        Character details are being generated...
+                    </div>
+                {% endif %}
+                
+                {% if file_path %}
+                <div class="download-section">
+                    <a href="/{{ file_path }}" download>Download Complete Story File</a>
+                </div>
+                {% endif %}
+            </div>
+            
+            <div id="story-tab" class="tab-content">
+                <h3>Generated Story</h3>
+                {% if story_content %}
+                    <div class="story-content">{{ story_content|linebreaksbr }}</div>
+                {% else %}
+                    <div class="placeholder-image">
+                        Story content is being generated...
+                    </div>
+                {% endif %}
+                
+                {% if file_path %}
+                <div class="download-section">
+                    <a href="/{{ file_path }}" download>Download Complete Story File</a>
+                </div>
+                {% endif %}
+            </div>
+        </div>
+    {% endif %}
+
+    <script>
+        function openTab(evt, tabName) {
+            var i, tabcontent, tabs;
+            
+            // Hide all tab contents
+            tabcontent = document.getElementsByClassName("tab-content");
+            for (i = 0; i < tabcontent.length; i++) {
+                tabcontent[i].classList.remove("active");
+            }
+            
+            // Remove active class from all tabs
+            tabs = document.getElementsByClassName("tab");
+            for (i = 0; i < tabs.length; i++) {
+                tabs[i].classList.remove("active");
+            }
+            
+            // Show selected tab and mark button as active
+            document.getElementById(tabName).classList.add("active");
+            evt.currentTarget.classList.add("active");
+        }
+        
+        // Auto-refresh images that failed to load
+        document.addEventListener('DOMContentLoaded', function() {
+            const images = document.querySelectorAll('img');
+            images.forEach(function(img) {
+                img.addEventListener('error', function() {
+                    setTimeout(function() {
+                        if (img.src.includes('/media/')) {
+                            img.src = img.src + '?t=' + new Date().getTime();
+                        }
+                    }, 3000);
+                });
+            });
+        });
+    </script>
+</body>
+</html>

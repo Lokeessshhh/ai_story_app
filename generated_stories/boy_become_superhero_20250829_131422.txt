@@ -1,0 +1,15 @@
+Prompt: boy become superhero
+==================================================
+
+CHARACTER:
+{
+  "name": "Luca \"Spark\" Reyes",
+  "age": 14,
+  "physical_appearance": "Tall for his age with a lanky build, dark black hair that falls just above his eyebrows, and bright hazel eyes that seem to glow when he uses his powers. He usually wears a faded blue hoodie, faded jeans, and a silver bracelet that once belonged to his mother.",
+  "personality": "Curious and fiercely intelligent, Luca is always asking questions and tinkering with gadgets. He\u2019s kind-hearted, protective of his friends, and quick-witted, often using humor to diffuse tense situations. However, his impulse to act can sometimes get him into trouble.",
+  "background": "Luca grew up in a small coastal town after his parents disappeared in a mysterious accident when he was 10. He was raised by his wise grandmother, who taught him the value of community and resilience. While working at the town\u2019s old science lab to help pay for school, a freak electrical storm caused a malfunction that fused a fragment of experimental energy into Luca\u2019s nervous system, granting him powers. Skills (Abilities): \u2022 Electrokinesis \u2013 can generate, control, and manipulate electricity. \u2022 Flight \u2013 creates a field of force that allows him to levitate and glide. \u2022 Enhanced Reflexes \u2013 his body reacts faster than normal, allowing him to dodge attacks. \u2022 Energy Absorption \u2013 can absorb ambient electrical energy to replenish his power.",
+  "motivation": "To protect his town from looming threats and to uncover the truth behind his parents\u2019 disappearance, hoping that the answers will also reveal a way to control his powers responsibly.",
+  "occupation": "Student at Maple Hill High School (freshman) and part-time assistant at the local library, where he helps with research and occasionally uses his powers to power up the old reading lights.",
+  "skills": "Quick thinking and problem solving"
+}
+

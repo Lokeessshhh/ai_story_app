@@ -1,0 +1,39 @@
+Prompt: girl become poor
+==================================================
+
+CHARACTER:
+{
+  "name": "Alex Thompson",
+  "physical_appearance": "A determined young person with bright eyes and an athletic build",
+  "personality": "Brave, curious, and compassionate with a strong sense of justice",
+  "background": "A regular teenager whose life changed dramatically due to: girl become poor",
+  "skills": "Quick thinking, problem-solving, and natural leadership abilities",
+  "motivation": "To use newfound abilities to help others and protect those in need",
+  "age": 16,
+  "occupation": "High school student"
+}
+
+STORY:
+Alex Thompson’s sneakers squeaked against the cracked asphalt of the school football field as the sun sank behind the row of apartment blocks. The sky was a bruised purple, a kind of twilight that made everything feel like it hovered just on the edge of something. He kicked a ball back and forth with his friends, his bright eyes reflecting the fading light, his athletic build swinging in perfect rhythm. They were in the middle of a practice game that felt more like a ritual than a match.
+
+On the sidelines, a girl with a backpack slung across her shoulders stared at the empty bleachers. Alex noticed her, and the pause in his dribble was deliberate. “Maya?” he called, sliding into a spot beside her. She stared at him, then looked away, her gaze fixed on the dusty concrete.
+
+“What’s up?” Alex asked, his tone casual but his mind already on the texture of the situation. Maya hesitated, then said, “It’s just… my mom’s been on the phone all night, and the landlord keeps talking about a notice of eviction.”
+
+Alex’s eyebrows knit. “What’s the problem?” His voice was steady, but he could feel the tremor in his chest.
+
+Maya’s voice was a quiet tremor. “The landlord said we’re going to lose the place. My dad’s been at the job center, but they can’t keep paying. I don’t know what to do.”
+
+The world narrowed, and Alex’s sense of justice flared. He’d always been the kind of kid who’d step up in a scrimmage, but real life made him step up differently. “Let’s figure this out together,” he said. “I’ll talk to my coach, get some help. We’re not getting this done on the field, Maya.”
+
+He left the game early, his heart pounding with a new kind of urgency. He spent the next hour in the hallway, scrolling through his phone for any information on the landlord, a man named Mr. Han, who owned the building. He found a flyer advertising a benefit event for the ninth-grade athletes—an excuse, a reason to get people together. Alex’s mind, always curious, turned the event into a platform.
+
+“Alex, we’re doing a fundraiser for Maya,” he sent a text to his coach, Coach Ramirez. “I’m planning to rally the team. Can we set up a donation booth? Maybe a charity soccer match? I need a good pitch.”
+
+Coach Ramirez replied with enthusiasm, “You’re on a mission, kid. Let’s do it. I’ll get the school board to sign off. We’ll use the gym, you’ll have the whole school—”
+
+Alex made a list on his phone: donation booth, a ‘Maya’s Match’ friendly game, a bake sale in the cafeteria, a drive for lawn chairs and blankets. He also drafted an email to Mrs. Liu, the local grocery store manager, who had always been generous to the community. “We’re raising funds for a family in need,” he wrote. “Would you help by donating a portion of your sales or some food items?”
+
+The community responded. Mrs. Liu’s store donated a stack of boxed bread, Mrs. Kim from the library set up a fundraiser board, and even the local diner offered to host a “Maya Appreciation Night.” The school’s music teacher organized a choir fundraiser, and even the football coach offered to donate his uniform for a raffle.
+
+On the morning of the charity match, Alex stood at the edge of the field, watching the crowd gather. The sun was low, the stadium lights flickering on. He felt a surge of adrenaline. “Hey everyone,” he shouted, raising his voice over the chatter

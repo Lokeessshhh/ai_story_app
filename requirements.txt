@@ -1,0 +1,52 @@
+# Django Framework
+Django>=4.2.0,<5.0
+
+# OpenAI API Client (for NVIDIA NeMo API compatibility)
+openai>=1.3.0
+
+# Image Processing
+Pillow>=10.0.0
+
+# HTTP Requests
+requests>=2.31.0
+
+# Numerical Operations (for advanced background removal)
+numpy>=1.24.0
+
+
+
+python-dotenv
+
+# JSON Handling (built into Python, but listed for clarity)
+# json - built-in module
+
+# Regular Expressions (built into Python)
+# re - built-in module
+
+# Operating System Interface (built into Python)
+# os - built-in module
+
+# Date and Time Handling (built into Python)
+# datetime - built-in module
+
+# Random Number Generation (built into Python)
+# random - built-in module
+
+# Input/Output Operations (built into Python)
+# io - built-in module
+
+# Collections (built into Python)
+# collections - built-in module
+
+# Optional: For development and debugging
+# django-debug-toolbar>=4.1.0  # Uncomment for development
+
+# Optional: For production deployment
+# gunicorn>=21.0.0             # Uncomment for production
+# whitenoise>=6.5.0            # Uncomment for static file serving
+
+# System Requirements:
+# Python 3.8 or higher
+# Internet connection for API access
+# Minimum 2GB RAM recommended
+# 500MB free disk space for generated content

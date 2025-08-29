@@ -1,0 +1,25 @@
+Prompt: boy become superhero
+==================================================
+
+CHARACTER:
+{
+  "name": "Eli Hart",
+  "age": 15,
+  "physical_appearance": "Short, spiky brown hair, freckles across his nose, bright green eyes, lanky but athletic build; usually seen in a faded blue hoodie and jeans.",
+  "personality": "Curious",
+  "background": "Connected to: boy become superhero",
+  "skills": "Quick thinking and problem solving",
+  "motivation": "To help others and do what is right",
+  "occupation": "Student"
+}
+
+STORY:
+**Voltage of Youth**
+
+In the dimly lit hallway of Westbrook High, Eli Hart flicked through the pages of a comic book, his bright green eyes darting from one epic battle to another. Spiky brown hair stuck out at odd angles, a constellation of freckles dotted his nose, and his lanky, athletic build seemed to defy the faded blue hoodie and jeans he wore. The hallway buzzed with chatter, lockers clacked, but Eli’s mind was elsewhere, questioning how a seemingly ordinary teenager could one day be the extraordinary.
+
+“Yo, Eli, you ever think about what the city would be like without electricity?” asked his best friend, Maya, leaning against the lockers with a smirk. “Like, would the world still have power?”
+
+Eli laughed, pushing another comic into his backpack. “Power? Sure. But I’d still have my comic collection. I’d still have my…I don’t know.” His voice trailed off as he stared at Maya’s curious expression.
+
+“Tell me something. Have you ever seen the old power station on Maple

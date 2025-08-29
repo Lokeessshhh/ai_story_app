@@ -1,0 +1,15 @@
+Prompt: boy become superhero
+==================================================
+
+CHARACTER:
+{
+  "name": "Alex Thompson",
+  "physical_appearance": "A determined young person with bright eyes and an athletic build",
+  "personality": "Brave, curious, and compassionate with a strong sense of justice",
+  "background": "A regular teenager whose life changed dramatically due to: boy become superhero",
+  "skills": "Quick thinking, problem-solving, and natural leadership abilities",
+  "motivation": "To use newfound abilities to help others and protect those in need",
+  "age": 16,
+  "occupation": "High school student"
+}
+
